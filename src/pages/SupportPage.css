@@ -1,0 +1,105 @@
+/* src/pages/SupportPage.css (BẢN SIMPLE & MODERN) */
+
+/* --- HERO SECTION --- */
+.support-hero {
+    position: relative;
+    height: 350px; /* Giảm chiều cao chút cho gọn */
+    /* Ảnh nền trừu tượng, hiện đại, sạch sẽ */
+    background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    border-radius: 0 0 40px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: -50px;
+    z-index: 0;
+}
+
+.support-hero::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 21, 41, 0.7); /* Lớp phủ tối màu */
+    border-radius: 0 0 40px 40px;
+}
+
+.support-content-layer {
+    position: relative;
+    z-index: 1;
+    padding: 0 20px;
+}
+
+/* --- TOPIC CARDS (Chỉ hiển thị, không click) --- */
+.support-topics-container {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+}
+
+.topic-card {
+    background: var(--component-bg);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+.topic-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+/* --- FAQ SECTION --- */
+.faq-section {
+    margin: 80px auto;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+/* Accordion đẹp */
+.faq-collapse .ant-collapse-item {
+    background-color: var(--component-bg) !important;
+    border-radius: 12px !important;
+    margin-bottom: 12px !important;
+    border: 1px solid var(--border-color) !important;
+    overflow: hidden;
+}
+
+.faq-collapse .ant-collapse-header {
+    font-weight: 600 !important;
+    font-size: 1.05rem !important;
+    padding: 20px 24px !important;
+}
+
+/* --- CONTACT INFO --- */
+.contact-area {
+    background: linear-gradient(135deg, var(--primary-color), #00d2ff);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    margin-bottom: 60px;
+}
+
+.contact-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.contact-icon { font-size: 2rem; }

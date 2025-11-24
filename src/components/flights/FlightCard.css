@@ -1,0 +1,242 @@
+/* src/components/flights/FlightCard.css (PHIÊN BẢN BOARDING PASS) */
+
+.flight-card {
+    display: flex;
+    position: relative;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--component-bg);
+    /* Đổ bóng sâu tạo cảm giác nổi khối 3D */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.flight-card:hover {
+    transform: translateY(-5px); /* Nảy lên khi hover */
+    box-shadow: 0 15px 35px rgba(0, 108, 228, 0.15);
+    border-color: var(--primary-color);
+}
+
+/* --- PHẦN TRÁI: THÔNG TIN CHUYẾN BAY (70%) --- */
+.ticket-left {
+    flex: 1;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    /* Tạo đường viền răng cưa bên phải */
+    border-right: 2px dashed var(--border-color);
+}
+
+/* Tạo lỗ tròn khuyết ở trên và dưới đường kẻ */
+.ticket-left::after,
+.ticket-left::before {
+    content: "";
+    position: absolute;
+    right: -10px; /* Căn chỉnh để nửa vòng tròn lẹm vào trong */
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--background-color); /* Màu nền trùng với nền web để tạo cảm giác trong suốt */
+    border: 1px solid var(--border-color); 
+    z-index: 1;
+}
+
+.ticket-left::before { top: -11px; }
+.ticket-left::after { bottom: -11px; }
+
+/* Header của vé: Logo hãng và Số hiệu */
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.airline-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.airline-logo-placeholder {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--primary-color), #00c6ff);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+/* Nội dung chính: Giờ và Sân bay */
+.ticket-route {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.route-point {
+    text-align: center;
+}
+
+.route-time {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-color);
+    line-height: 1;
+}
+
+.route-code {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--light-text-color);
+    opacity: 0.3;
+    letter-spacing: 2px;
+}
+
+.route-city {
+    font-size: 0.9rem;
+    color: var(--light-text-color);
+    font-weight: 500;
+}
+
+/* Phần ở giữa: Mũi tên và thời gian bay */
+.route-duration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    padding: 0 20px;
+    color: var(--light-text-color);
+}
+
+.plane-icon-track {
+    width: 100%;
+    height: 1px;
+    background-color: var(--border-color);
+    position: relative;
+    margin: 12px 0; 
+}
+
+.plane-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    background-color: var(--component-bg);
+    padding: 0 8px;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+/* Footer của phần trái: Tiện ích */
+.ticket-footer {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+/* --- PHẦN PHẢI: GIÁ VÀ NÚT (30%) --- */
+.ticket-right {
+    width: 280px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--component-bg); /* Nền hơi khác một chút nếu muốn */
+    text-align: center;
+}
+
+.price-tag {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.price-label {
+    font-size: 0.85rem;
+    color: var(--light-text-color);
+    margin-bottom: 16px;
+}
+
+.select-btn {
+    width: 100%;
+    height: 45px;
+    font-weight: 600;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 108, 228, 0.3);
+}
+
+
+/* NÚT HOVER MỚI */
+.benefits-link:hover {
+    text-decoration: underline;
+}
+
+/* --- BẢNG SO SÁNH TRONG MODAL --- */
+.benefits-table-container {
+    display: flex;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+
+.class-column {
+    flex: 1;
+    background-color: var(--background-color);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.class-header {
+    text-align: center;
+    font-weight: 900;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.class-price-sample {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.benefit-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    align-items: center;
+}
+
+.benefit-name {
+    color: var(--light-text-color);
+}
+
+/* Dark mode support cho Modal */
+[data-theme='dark'] .class-column {
+    background-color: #1f1f1f;
+    border: 1px solid #333;
+}
+[data-theme='dark'] .benefit-item {
+    border-bottom: 1px dashed #333;
+    padding-bottom: 8px;
+}
+[data-theme='dark'] .class-column[style*="#fffbe6"] {
+    background-color: #2a1e00 !important; /* Màu nền cho Thương gia trong Dark Mode */
+    border-color: #d48806;
+}

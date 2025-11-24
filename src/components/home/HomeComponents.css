@@ -1,0 +1,296 @@
+/* src/components/home/HomeComponents.css (FINAL MASTER) */
+
+/* =========================================
+   1. BACKGROUND & CONTAINER
+   ========================================= */
+.homepage-container {
+    position: relative;
+    min-height: 100vh;
+    /* Nền chuyển màu cực nhẹ: Xanh da trời nhạt -> Trắng */
+    background: radial-gradient(circle at 50% 0%, #e6f7ff 0%, #f7f9fa 60%, #ffffff 100%);
+}
+
+[data-theme='dark'] .homepage-container {
+    background: radial-gradient(circle at 50% 0%, #1f1f1f 0%, #141414 80%);
+}
+
+/* =========================================
+   2. HERO SECTION
+   ========================================= */
+.hero-wrapper {
+    position: relative;
+    height: 585px; /* Đã chỉnh thấp hơn cho vừa màn hình */
+    background-color: transparent;
+}
+
+.hero-bg-mask {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 0 0 50% 50% / 40px; 
+    overflow: hidden; 
+    z-index: 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    background-color: #000;
+}
+
+.hero-carousel { width: 100%; height: 100%; }
+
+.hero-slide {
+    height: 585px; 
+    width: 100%; 
+    background-size: cover; 
+    background-position: center; 
+    position: relative;
+}
+
+.hero-slide::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.7) 100%);
+}
+
+.hero-content-layer {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 10;
+    display: flex; flex-direction: column; 
+    align-items: center; justify-content: center; 
+    padding: 20px;
+    overflow: visible !important; 
+}
+
+.hero-title-large {
+    font-size: 3.5rem !important; font-weight: 800 !important; color: white !important;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5); margin-bottom: 10px !important;
+    text-transform: uppercase; letter-spacing: 1px;
+}
+.hero-subtitle {
+    font-size: 1.4rem !important; color: rgba(255,255,255,0.95) !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5); margin-bottom: 50px !important;
+}
+.hero-form-wrapper { width: 100%; max-width: 1050px; }
+
+/* =========================================
+   3. MODULES (Hot & Cheapest)
+   ========================================= */
+.section-title-gradient {
+    text-align: center; margin-bottom: 40px;
+    background: linear-gradient(135deg, #006ce4 0%, #722ed1 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-weight: 800 !important; letter-spacing: -0.5px;
+}
+[data-theme='dark'] .section-title-gradient {
+    background: linear-gradient(135deg, #69c0ff 0%, #b37feb 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.hot-destinations-section, .cheapest-flights-section { padding: 80px 0; }
+
+.destination-card {
+    border-radius: 20px; overflow: hidden; border: none;
+    box-shadow: 0 10px 40px -10px rgba(0, 108, 228, 0.15); transition: all 0.3s ease;
+}
+.destination-card:hover {
+    transform: translateY(-10px) scale(1.02); 
+    box-shadow: 0 20px 50px -10px rgba(0, 108, 228, 0.3);
+}
+.destination-img { height: 220px; object-fit: cover; transition: transform 0.5s ease; }
+.destination-card:hover .destination-img { transform: scale(1.1); }
+.card-cover-container { position: relative; }
+.card-tag {
+    position: absolute; top: 12px; left: 12px;
+    background: linear-gradient(90deg, #ff4d4f, #f5222d);
+    color: white; border: none; font-weight: bold;
+    border-radius: 20px; padding: 2px 10px;
+}
+
+/* =========================================
+   4. WHY CHOOSE US
+   ========================================= */
+.why-choose-section {
+    padding: 60px 40px;
+    background: rgba(255, 255, 255, 0.6); 
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    margin: 60px 0;
+    text-align: center;
+}
+[data-theme='dark'] .why-choose-section {
+    background: rgba(31, 31, 31, 0.6); border: 1px solid rgba(255,255,255,0.05);
+}
+
+.feature-icon-wrapper {
+    display: flex; align-items: center; justify-content: center;
+    width: 90px; height: 90px; min-width: 90px; 
+    border-radius: 50%; margin: 0 auto 24px;
+    font-size: 3rem; color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15); transition: transform 0.3s;
+}
+.feature-icon-wrapper:hover { transform: rotate(10deg) scale(1.1); }
+
+/* =========================================
+   5. APP PROMO SECTION
+   ========================================= */
+.app-promo-section {
+    margin: 80px 0;
+    background: linear-gradient(100deg, #001529 0%, #003a8c 100%);
+    border-radius: 30px;
+    overflow: hidden;
+    padding: 0 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative; color: white;
+    box-shadow: 0 20px 60px rgba(0, 21, 41, 0.3);
+}
+.app-promo-content { flex: 1; padding: 60px 0; z-index: 1; }
+.app-buttons { display: flex; gap: 16px; margin-top: 30px; }
+.app-btn {
+    background: black; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; padding: 10px 20px;
+    display: flex; align-items: center; gap: 10px;
+    color: white; text-decoration: none; transition: all 0.3s; cursor: pointer;
+}
+.app-btn:hover { transform: translateY(-3px); background: #333; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.app-promo-img-wrapper { flex: 1; height: 500px; position: relative; display: flex; justify-content: flex-end; align-items: flex-end; }
+.app-phone-img { width: 320px; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)); margin-bottom: -50px; transition: transform 0.5s ease; }
+.app-promo-section:hover .app-phone-img { transform: translateY(-10px); }
+
+@media (max-width: 768px) {
+    .app-promo-section { flex-direction: column; text-align: center; padding: 40px 20px 0; }
+    .app-buttons { justify-content: center; }
+    .app-phone-img { width: 250px; margin-bottom: 0; margin-top: 40px; }
+}
+
+/* =========================================
+   6. CAROUSEL SLIDER (FIX NÚT BỊ CẮT)
+   ========================================= */
+/* --- TÙY CHỈNH CAROUSEL CHO VÉ RẺ NHẤT (FIX LỖI NÚT) --- */
+
+.flights-carousel {
+    padding: 0 10px; 
+    margin: 0 -10px; 
+}
+
+.flights-carousel .slick-track {
+    padding-bottom: 30px;
+}
+
+.slide-padding {
+    padding: 10px 15px;
+}
+
+/* 1. RESET NÚT GỐC: Ẩn hết chữ và icon cũ */
+.flights-carousel .slick-arrow {
+    width: 45px !important; 
+    height: 45px !important;
+    background-color: #ffffff !important;
+    border-radius: 50% !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
+    z-index: 100 !important;
+    
+    /* Quan trọng: Làm ẩn icon font mặc định */
+    font-size: 0 !important;
+    color: transparent !important;
+    
+    /* Căn giữa */
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin-top: -15px !important;
+    
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    opacity: 1 !important;
+    border: none !important; /* Bỏ viền thừa nếu có */
+}
+
+/* 2. Ẩn phần tử After nếu thư viện tự sinh ra */
+.flights-carousel .slick-arrow::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* 3. VẼ MŨI TÊN MỚI BẰNG ::BEFORE */
+.flights-carousel .slick-arrow::before {
+    content: '' !important; /* Đảm bảo rỗng, không chứa text */
+    display: block !important;
+    
+    /* Kích thước mũi tên */
+    width: 12px !important; 
+    height: 12px !important;
+    
+    /* Vẽ nét */
+    border-top: 3px solid var(--primary-color) !important; 
+    border-right: 3px solid var(--primary-color) !important; 
+    border-bottom: none !important;
+    border-left: none !important;
+    
+    /* Xóa các style font mặc định của slick */
+    font-family: initial !important;
+    background: transparent !important;
+    opacity: 1 !important;
+}
+
+/* --- VỊ TRÍ & GÓC XOAY --- */
+
+/* Nút Trái */
+.flights-carousel .slick-prev { left: -5px !important; }
+.flights-carousel .slick-prev::before { 
+    transform: rotate(-135deg); 
+    position: relative; 
+    left: 3px; /* Căn lại tâm hình học */
+}
+
+/* Nút Phải */
+.flights-carousel .slick-next { right: -5px !important; }
+.flights-carousel .slick-next::before {
+    transform: rotate(45deg);
+    position: relative; 
+    left: -3px; /* Căn lại tâm hình học */
+}
+
+/* --- HIỆU ỨNG HOVER NHẸ NHÀNG --- */
+.flights-carousel .slick-arrow:hover {
+    background-color: var(--primary-color) !important;
+    box-shadow: 0 6px 20px rgba(0, 108, 228, 0.3) !important;
+}
+
+.flights-carousel .slick-arrow:hover::before {
+    border-color: #ffffff !important;
+}
+
+/* Dark Mode */
+[data-theme='dark'] .flights-carousel .slick-arrow {
+    background-color: #333 !important;
+}
+
+/* =========================================
+   7. TRAVEL BLOG SECTION
+   ========================================= */
+.travel-blog-section { margin-bottom: 100px; }
+.blog-card { border: none !important; background: transparent !important; cursor: pointer; height: 100%; }
+.blog-img-wrapper { border-radius: 20px; overflow: hidden; position: relative; margin-bottom: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.blog-img-wrapper img { width: 100%; height: 220px; object-fit: cover; transition: transform 0.5s ease; display: block; }
+.blog-card:hover .blog-img-wrapper img { transform: scale(1.1); }
+.blog-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.03); transition: background 0.3s; }
+.blog-card:hover .blog-overlay { background: rgba(0,0,0,0.1); }
+.blog-date { font-size: 0.8rem; font-weight: 700; color: var(--primary-color); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+.blog-title { font-size: 1.25rem; font-weight: 800; line-height: 1.4; color: var(--text-color); margin-bottom: 10px; transition: color 0.2s ease; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.blog-card:hover .blog-title { color: var(--primary-color); }
+.blog-desc { color: var(--light-text-color); font-size: 0.95rem; line-height: 1.6; }
+
+
+
+
+.flight-title-truncate {
+    white-space: nowrap;      /* Không cho xuống dòng */
+    overflow: hidden;         /* Phần thừa thì ẩn đi */
+    text-overflow: ellipsis;  /* Thay phần thừa bằng dấu ... */
+    
+    display: block;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}

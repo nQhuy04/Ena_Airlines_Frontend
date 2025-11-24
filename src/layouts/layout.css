@@ -1,0 +1,374 @@
+/* src/layouts/layout.css (PHIÊN BẢN HOÀN CHỈNH CUỐI CÙNG) */
+
+/* ==============================
+   HEADER SECTION
+   ============================== */
+
+.app-header {
+    /* Hiệu ứng kính mờ (Glassmorphism) */
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    padding: 0 40px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    height: 80px; /* Tăng chiều cao cho thoáng */
+    
+    /* Sticky: Dính lại khi cuộn */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    
+    transition: all 0.3s ease;
+}
+
+/* Header trong chế độ tối */
+[data-theme='dark'] .app-header {
+    background-color: rgba(31, 31, 31, 0.9); /* Màu tối trong suốt */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.app-header-shadow {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Logo lớn và đậm */
+.header-logo a {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    letter-spacing: -1px;
+    transition: opacity 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+.header-logo a:hover {
+    opacity: 0.85;
+}
+
+
+.logo-img {
+    height: 45px;             /* Chiều cao vừa vặn với Header 80px */
+    width: auto;              /* Giữ tỷ lệ ảnh */
+    
+    /* Hiệu ứng bóng đổ nhẹ cho logo nổi lên */
+    filter: drop-shadow(0 4px 6px rgba(0, 108, 228, 0.2));
+    
+    /* Hiệu ứng nghiêng nhẹ (như đang cất cánh) - Optional */
+    /* transform: rotate(-10deg); */ 
+}
+
+
+.brand-name {
+    font-size: 1.8rem;
+    font-weight: 900; /* Siêu đậm */
+    letter-spacing: -0.5px;
+    color: var(--primary-color);
+    
+    /* Gradient chữ (Nâng cao - tạo vẻ bóng bẩy) */
+    background: linear-gradient(135deg, #006ce4 0%, #003a8c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme='dark'] .brand-name {
+    background: linear-gradient(135deg, #177ddc 0%, #69c0ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =====================================================
+   TÙY CHỈNH MENU - PHONG CÁCH ANIMATED LINE (TINH TẾ)
+   ===================================================== */
+
+/* 1. Reset nền và viền của Ant Design */
+.app-header .ant-menu,
+.app-header .ant-menu-item::after, 
+.app-header .ant-menu-submenu::after {
+    border-bottom: none !important;
+    transition: none !important; 
+}
+
+/* 2. Cấu hình Item Menu */
+.app-header .ant-menu-item {
+    margin: 0 15px !important; /* Khoảng cách rộng rãi */
+    padding: 0 !important; /* Bỏ padding để gạch chân vừa khít với chữ */
+    background: transparent !important;
+    position: relative; /* Để định vị đường gạch chân */
+    overflow: visible; 
+}
+
+/* 3. Font chữ */
+.app-header .ant-menu-item a {
+    color: var(--light-text-color) !important;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+/* 4. TẠO ĐƯỜNG GẠCH CHÂN "ẢO" */
+.app-header .ant-menu-item::before {
+    content: "";
+    position: absolute;
+    bottom: 22px; /* Căn vị trí nằm dưới chữ một chút (Do header cao 80px) */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0%; /* Ban đầu độ rộng là 0 */
+    height: 3px; /* Độ dày */
+    background-color: var(--primary-color);
+    border-radius: 2px;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Hiệu ứng mượt */
+    opacity: 0;
+}
+
+/* 5. HIỆU ỨNG HOVER */
+.app-header .ant-menu-item:hover a {
+    color: var(--primary-color) !important;
+}
+
+.app-header .ant-menu-item:hover::before {
+    width: 100%; /* Kéo dài ra 100% chiều rộng chữ */
+    opacity: 1;
+}
+
+/* 6. TRẠNG THÁI ACTIVE (Đang chọn) */
+.app-header .ant-menu-item-selected a {
+    color: var(--primary-color) !important;
+    font-weight: 800; /* Đậm hơn hẳn */
+}
+
+.app-header .ant-menu-item-selected::before {
+    width: 100% !important; /* Giữ nguyên gạch chân */
+    opacity: 1 !important;
+    background-color: var(--primary-color);
+}
+
+/* 7. Dark Mode */
+[data-theme='dark'] .app-header .ant-menu-item a {
+    color: #a0a0a0 !important;
+}
+[data-theme='dark'] .app-header .ant-menu-item:hover a,
+[data-theme='dark'] .app-header .ant-menu-item-selected a {
+    color: #ffffff !important;
+}
+[data-theme='dark'] .app-header .ant-menu-item::before {
+    background-color: #177ddc; /* Xanh sáng hơn cho dark mode */
+}
+
+
+
+/* ==============================
+   MEGA FOOTER SECTION (FIXED DARK)
+   ============================== */
+
+.app-footer {
+    /* CỐ ĐỊNH MÀU NỀN TỐI CHO CẢ 2 CHẾ ĐỘ */
+    background-color: #001529 !important; /* Màu xanh đen đậm */
+    color: #d9d9d9 !important; /* Chữ màu xám sáng */
+    padding: 80px 50px 40px;
+    font-size: 0.95rem;
+    border-top: none !important; /* Xóa viền nếu có */
+}
+
+/* Đảm bảo Dark Mode không ghi đè màu nền này */
+[data-theme='dark'] .app-footer {
+    background-color: #001529 !important;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    /* Cột đầu tiên lớn hơn các cột còn lại (1.5fr) */
+    grid-template-columns: 1.5fr 1fr 1fr 1fr; 
+    gap: 60px;
+    text-align: left;
+}
+
+/* Cột thương hiệu & Tiêu đề các cột */
+.footer-brand h2, 
+.footer-section h4 {
+    color: #ffffff !important; /* Tiêu đề luôn trắng tinh */
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.footer-section h4 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+}
+
+.footer-desc {
+    margin-bottom: 24px;
+    line-height: 1.8;
+    opacity: 0.8;
+    color: #d9d9d9;
+}
+
+/* Danh sách liên kết */
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 14px;
+}
+
+.footer-section ul li a {
+    color: #a6a6a6 !important; /* Màu xám nhạt cho link */
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block; /* Để padding-left hoạt động mượt */
+}
+
+.footer-section ul li a:hover {
+    color: var(--primary-color) !important; /* Hover thành màu xanh chủ đạo */
+    padding-left: 5px; /* Hiệu ứng dịch chuyển nhẹ */
+}
+
+/* Mạng xã hội */
+.footer-socials {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.footer-socials a {
+    color: #a6a6a6 !important;
+    font-size: 1.5rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-socials a:hover {
+    color: #ffffff !important; /* Icon hover thành màu trắng */
+    transform: translateY(-3px);
+}
+
+/* Dòng bản quyền dưới cùng */
+.footer-bottom {
+    margin-top: 80px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Viền mờ */
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4); /* Chữ mờ hơn */
+    font-size: 0.9rem;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr; /* Chuyển thành 2 cột trên tablet */
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        padding: 0 20px;
+        height: auto;
+    }
+    
+    .header-container {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 0;
+    }
+
+    /* Header Menu trên mobile */
+    .app-header .ant-menu {
+        line-height: 40px;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr; /* Chuyển thành 1 cột trên mobile */
+        gap: 40px;
+    }
+    
+    .app-footer {
+        padding: 60px 20px 30px;
+    }
+
+    .hero-section {
+        height: auto;
+        min-height: 500px;
+    }
+
+
+}
+
+
+/* --- CĂN CHỈNH NHÓM NÚT BÊN PHẢI HEADER --- */
+.header-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px; /* Tăng khoảng cách ra một chút cho thoáng */
+    height: 100%;
+}
+
+/* --- TRANG TRÍ NÚT CHUÔNG (PHIÊN BẢN TINH TẾ) --- */
+.bell-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    /* Màu mặc định của chuông (Xám đậm, không đen sì) */
+    color: #444; 
+}
+
+[data-theme='dark'] .bell-wrapper {
+    color: #e0e0e0; /* Màu trắng sáng trong chế độ tối */
+}
+
+.bell-wrapper:hover {
+    background-color: rgba(0, 0, 0, 0.04); /* Nền xám siêu nhẹ khi hover */
+    color: var(--primary-color); /* Chuyển xanh khi hover */
+}
+
+.bell-icon {
+    font-size: 24px; /* Tăng kích thước icon lên cho rõ nét */
+    /* Không dùng transform ở đây để tránh xung đột animation */
+}
+
+/* Chỉ rung khi có class này */
+.bell-shake:hover .bell-icon, 
+.bell-has-notif .bell-icon {
+    animation: bell-wiggle 2s infinite ease-in-out;
+    transform-origin: 50% 0%; /* Lắc từ phần cuống chuông */
+}
+
+/* Animation Lắc Nhẹ (Gentle Wiggle) */
+@keyframes bell-wiggle {
+    0% { transform: rotate(0); }
+    10% { transform: rotate(10deg); }
+    20% { transform: rotate(-10deg); }
+    30% { transform: rotate(6deg); }
+    40% { transform: rotate(-6deg); }
+    50% { transform: rotate(3deg); }
+    60% { transform: rotate(-3deg); }
+    70% { transform: rotate(0); }
+    100% { transform: rotate(0); } /* Nghỉ lâu hơn ở đoạn cuối */
+}

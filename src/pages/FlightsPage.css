@@ -1,0 +1,77 @@
+/* src/pages/FlightsPage.css (BẢN NÂNG CẤP GIAO DIỆN & PHÂN TRANG) */
+
+/* 1. HEADER BẦU TRỜI */
+.flights-page-header {
+    /* Ảnh nền bầu trời */
+    background: linear-gradient(to bottom, rgba(0, 108, 228, 0.8), rgba(240, 242, 245, 0.9)),
+                url('https://vcdn1-dulich.vnecdn.net/2025/05/17/1-1747455620-1747455655-2873-1747455667.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=bNpePDZk_wdlnD_YO9-DvA');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed; /* Tạo hiệu ứng Parallax khi cuộn */
+    
+    padding-top: 60px;
+    padding-bottom: 80px;
+    margin-bottom: -50px;
+    border-radius: 0 0 50px 50px;
+    box-shadow: 0 10px 30px rgba(0, 108, 228, 0.15);
+}
+
+.flights-container {
+    max-width: 1000px; /* Giới hạn chiều rộng lại chút cho form đỡ bị bè */
+    margin: 0 auto;
+    padding: 0 24px 50px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 2. THANH TOOLBAR KẾT QUẢ */
+.results-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 20px 30px;
+    background-color: var(--component-bg);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    backdrop-filter: blur(10px);
+}
+
+.results-count {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 3. KHUNG SKELETON LOADING */
+.flight-skeleton {
+    background-color: var(--component-bg);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+}
+
+/* 4. PHÂN TRANG */
+.pagination-container {
+    margin-top: 40px;
+    text-align: center;
+    background: var(--component-bg);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Dark mode overrides */
+[data-theme='dark'] .flights-page-header {
+    background: linear-gradient(to bottom, rgba(0, 30, 60, 0.9), rgba(20, 20, 20, 1)),
+                url('https://vcdn1-dulich.vnecdn.net/2025/05/17/1-1747455620-1747455655-2873-1747455667.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=bNpePDZk_wdlnD_YO9-DvA');
+}

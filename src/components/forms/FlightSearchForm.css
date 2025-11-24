@@ -1,0 +1,111 @@
+/* src/components/forms/FlightSearchForm.css (PHIÊN BẢN FINAL FIX ALIGNMENT) */
+
+.search-form-container {
+    /* Container căn giữa, tạo khối nền kính mờ */
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 30px 40px;
+    
+    background: rgba(255, 255, 255, 0.05); /* Nền trắng đục dễ nhìn */
+    backdrop-filter: blur(16px); /* Hiệu ứng mờ nền phía sau */
+    -webkit-backdrop-filter: blur(16px);
+    
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1); /* Đổ bóng mịn */
+}
+
+/* Layout Grid chính: Đảm bảo mọi thứ thẳng hàng */
+.form-row {
+    display: grid;
+    /* Chia cột: Điểm đi (1.4) - Điểm đến (1.4) - Ngày (1.2) - Nút (160px cố định) */
+    grid-template-columns: 1.4fr 1.4fr 1.2fr 160px;
+    gap: 16px;
+    align-items: center; /* CĂN GIỮA THEO CHIỀU DỌC -> Fix lỗi lệch cao thấp */
+    width: 100%;
+}
+
+/* Xóa margin thừa của Ant Design Form Item để tránh bị đẩy lên/xuống */
+.form-row .ant-form-item {
+    margin-bottom: 0;
+}
+
+/* --- STYLE CHUNG CHO INPUT & BUTTON (ĐỒNG BỘ KÍCH THƯỚC) --- */
+.form-row .ant-select-selector,
+.form-row .ant-picker,
+.form-row button {
+    height: 45px !important; /* CHIỀU CAO CHUẨN 45px */
+    border-radius: 10px !important;
+    font-size: 1rem !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important; /* Bóng nhẹ cho input */
+    
+    display: flex !important;
+    align-items: center !important; /* Căn chữ giữa ô theo chiều dọc */
+}
+
+/* 1. Tùy chỉnh Select & DatePicker */
+.form-row .ant-select-selector,
+.form-row .ant-picker {
+    background-color: #ffffff !important;
+    border: 1px solid #e6e6e6 !important;
+    width: 100% !important;
+}
+
+/* Căn chỉnh chữ bên trong input */
+.form-row .ant-select-selection-item,
+.form-row .ant-select-selection-placeholder,
+.form-row .ant-picker-input > input {
+    line-height: 45px !important; /* Đồng bộ với height */
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+/* 2. Tùy chỉnh Nút Tìm kiếm */
+.form-row button {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border: none !important;
+    justify-content: center; /* Căn giữa nội dung nút */
+    font-weight: 600 !important;
+    transition: all 0.3s ease;
+}
+
+.form-row button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 108, 228, 0.3) !important;
+}
+
+/* --- DARK MODE --- */
+[data-theme='dark'] .search-form-container {
+    background: rgba(30, 30, 30, 0.85);
+    border: 1px solid #444;
+}
+
+[data-theme='dark'] .form-row .ant-select-selector,
+[data-theme='dark'] .form-row .ant-picker {
+    background-color: #1f1f1f !important;
+    border-color: #434343 !important;
+    color: #fff !important;
+}
+
+[data-theme='dark'] .form-row button {
+    box-shadow: none !important;
+}
+
+/* --- RESPONSIVE (MOBILE) --- */
+@media (max-width: 768px) {
+    .search-form-container {
+        padding: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr; /* Xuống dòng hết trên mobile */
+        gap: 16px;
+    }
+
+    .form-row button {
+        width: 100%; /* Nút full chiều rộng trên mobile */
+        margin-top: 8px;
+    }
+}

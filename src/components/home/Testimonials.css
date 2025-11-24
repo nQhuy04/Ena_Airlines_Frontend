@@ -1,0 +1,66 @@
+/* src/components/home/Testimonials.css */
+
+.testimonials-section {
+    padding: 80px 0;
+    background: linear-gradient(180deg, #ffffff 0%, #f6f9fc 100%);
+    position: relative;
+}
+
+[data-theme='dark'] .testimonials-section {
+    background: var(--background-color);
+}
+
+/* --- CĂN CHỈNH CARD TRONG MARQUEE --- */
+.marquee-item {
+    margin: 0 15px; /* Khoảng cách giữa các card */
+    width: 350px;   /* Chiều rộng cố định cho card */
+}
+
+.review-card {
+    background: #ffffff !important;
+    border-radius: 20px !important;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    height: 200px; /* Cố định chiều cao */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid rgba(0,0,0,0.05) !important;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 108, 228, 0.15);
+    border-color: var(--primary-color) !important;
+}
+
+/* Dark Mode Card */
+[data-theme='dark'] .review-card {
+    background: #1f1f1f !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.reviewer-name {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+}
+
+.review-content {
+    color: var(--light-text-color);
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Ẩn thanh cuộn ngang mặc định nếu có */
+.testimonials-section .rfm-marquee-container {
+    overflow-y: hidden;
+}

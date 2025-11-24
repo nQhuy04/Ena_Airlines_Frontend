@@ -1,0 +1,54 @@
+/* src/components/booking/Seat.css (VERSION HIỆN ĐẠI) */
+.seat {
+    width: 38px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Tạo hình dáng ghế với đầu tròn, đáy vuông */
+    border-radius: 10px 10px 3px 3px; 
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    user-select: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12); /* Hiệu ứng nổi 3D nhẹ */
+}
+
+/* --- TRẠNG THÁI --- */
+.seat-available {
+    background-color: var(--white-color);
+    color: var(--text-color);
+    border: 1px solid #cce0ff;
+}
+.seat-available:hover {
+    transform: scale(1.15) translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 108, 228, 0.3);
+    border-color: var(--primary-color);
+}
+.seat-booked {
+    /* Dùng gradient để tạo hiệu ứng gạch chéo cho ghế đã đặt */
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #f0f2f5,
+      #f0f2f5 5px,
+      #e6e6e6 5px,
+      #e6e6e6 10px
+    );
+    color: #bfbfbf;
+    cursor: not-allowed;
+    border: 1px solid #d9d9d9;
+}
+.seat-selected {
+    background-color: var(--primary-color) !important;
+    color: var(--white-color) !important;
+    border-color: var(--primary-color) !important;
+    transform: scale(1.15) translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 108, 228, 0.5);
+}
+
+/* --- HẠNG GHẾ --- */
+.seat-class-business {
+    background-color: #fffbe6; /* Màu nền vàng nhạt cho ghế business */
+    border: 1px solid #ffe58f;
+}

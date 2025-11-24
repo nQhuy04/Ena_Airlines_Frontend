@@ -1,0 +1,63 @@
+/* src/layouts/admin/AdminLayout.css */
+
+/* Container chính */
+.admin-layout {
+    min-height: 100vh;
+}
+
+/* Sidebar bên trái */
+.admin-sider {
+    box-shadow: 2px 0 8px 0 rgba(29, 35, 41, 0.05);
+    z-index: 100;
+    background-color: #001529; /* Màu tối chuẩn */
+}
+
+[data-theme='dark'] .admin-sider {
+    background-color: #141414;
+    border-right: 1px solid #303030;
+}
+
+/* Logo khu vực Admin */
+.admin-logo {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 1px;
+    margin-bottom: 0;
+}
+
+/* Header Admin */
+.admin-header {
+    background: var(--component-bg) !important; /* Đồng bộ Dark/Light */
+    padding: 0 24px;
+    box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+    display: flex;
+    justify-content: space-between; /* Đẩy nội dung sang 2 bên */
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+/* Khu vực nội dung chính */
+.admin-content-wrapper {
+    margin: 24px 16px;
+    padding: 24px;
+    background: var(--component-bg);
+    border-radius: 16px; /* Bo góc lớn */
+    box-shadow: var(--shadow-soft); /* Đổ bóng mềm */
+    min-height: 280px;
+}
+
+/* Menu item được chọn */
+.ant-menu-dark .ant-menu-item-selected {
+    background-color: var(--primary-color) !important;
+    border-radius: 8px; /* Bo góc cho item được chọn */
+    margin: 0 8px; /* Thụt vào 1 chút cho đẹp */
+    width: auto;
+}

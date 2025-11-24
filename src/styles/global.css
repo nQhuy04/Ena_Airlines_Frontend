@@ -1,0 +1,96 @@
+/* src/styles/global.css (ĐÃ SỬA LỖI FOOTER) */
+
+/* 1. IMPORT FONT MỚI */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap');
+
+:root {
+  /* --- MÀU SẮC (LIGHT MODE) --- */
+  --primary-color: #006ce4;
+  --text-color: #1a1a1a;
+  --light-text-color: #687176;
+  --background-color: #f0f2f5;
+  --component-bg: #ffffff;
+  --border-color: #e0e0e0;
+  
+  /* --- TYPOGRAPHY MỚI --- */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* --- HIỆU ỨNG --- */
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --radius-md: 12px;
+}
+
+/* --- DARK MODE --- */
+[data-theme='dark'] {
+  --primary-color: #177ddc;
+  --text-color: #e0e0e0;
+  --light-text-color: #a0a0a0;
+  --background-color: #141414;
+  --component-bg: #1f1f1f;
+  --border-color: #303030;
+  
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-color);
+  background-color: var(--background-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Áp dụng font Montserrat cho tất cả tiêu đề */
+h1, h2, h3, h4, h5, 
+.ant-typography-title,
+.banner-title,
+.ticket-time {
+    font-family: var(--font-heading) !important;
+    color: var(--text-color);
+    letter-spacing: -0.5px;
+}
+
+/* 
+   QUAN TRỌNG: ĐÃ XÓA .app-footer RA KHỎI DANH SÁCH DƯỚI ĐÂY 
+   để nó không bị ép đổi màu theo theme nữa 
+*/
+.app-header, 
+.ant-card, 
+.seatmap-container, 
+.flight-card,
+/* .app-footer,  <-- DÒNG NÀY ĐÃ BỊ XÓA */
+.login-split-layout,
+.register-split-layout {
+    background-color: var(--component-bg) !important;
+    border-color: var(--border-color) !important;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Class đặc biệt cho chữ Banner luôn trắng */
+.text-always-white {
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+.text-always-white.ant-typography {
+    color: #ffffff !important;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+a:hover {
+    opacity: 0.8;
+}

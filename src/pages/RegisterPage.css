@@ -1,0 +1,109 @@
+/* src/pages/RegisterPage.css */
+
+.register-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Trừ header/footer để căn giữa màn hình đẹp */
+    min-height: calc(100vh - 100px); 
+    padding: 40px 20px;
+}
+
+/* Khung chứa chính chia đôi */
+.register-split-layout {
+    display: flex;
+    width: 950px;
+    max-width: 100%;
+    min-height: 650px; /* Cao hơn login page một chút do form dài hơn */
+    background-color: var(--component-bg);
+    border-radius: 24px;
+    overflow: hidden;
+    /* Hiệu ứng nổi khối 3D */
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+}
+
+/* --- CỘT TRÁI: ẢNH MINH HỌA (50%) --- */
+.register-banner-side {
+    flex: 1;
+    /* Ảnh bầu trời từ cửa sổ máy bay */
+    background-image: url('/img/dang-ky.avif');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 50px;
+    color: white;
+}
+
+/* Lớp phủ màu xanh để làm nổi chữ */
+.register-banner-side::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 108, 228, 0.2) 0%, rgba(0, 50, 150, 0.8) 100%);
+}
+
+.banner-content {
+    position: relative;
+    z-index: 10; /* Đảm bảo nó nổi lên trên lớp phủ (overlay) */
+    color: #ffffff; /* Chữ màu trắng */
+    padding-right: 20px;
+}
+
+.banner-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.2;
+    /* Đổ bóng chữ đậm để nổi bật trên nền sáng/tối bất kỳ */
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4); 
+    color: #ffffff; /* Ép cứng màu trắng */
+}
+
+.banner-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.2;
+    /* Đổ bóng chữ đậm để nổi bật trên nền sáng/tối bất kỳ */
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4); 
+    color: #ffffff; /* Ép cứng màu trắng */
+}
+
+/* --- CỘT PHẢI: FORM ĐĂNG KÝ (50%) --- */
+.register-form-side {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Các tinh chỉnh nhỏ cho Text */
+.login-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+.login-subtitle {
+    color: var(--light-text-color);
+    margin-top: 8px;
+    font-size: 1rem;
+}
+
+/* Responsive Mobile: Ẩn ảnh, hiện form full */
+@media (max-width: 768px) {
+    .register-split-layout {
+        flex-direction: column;
+        height: auto;
+    }
+    .register-banner-side {
+        display: none;
+    }
+    .register-form-side {
+        padding: 30px 20px;
+    }
+}
